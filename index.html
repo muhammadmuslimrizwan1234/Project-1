@@ -32,6 +32,35 @@
       font-family: 'Manrope', sans-serif;
     }
 
+    .site-nav {
+      position: fixed;
+      top: 28px;
+      right: max(24px, calc((100vw - 1120px) / 2));
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(16,19,29,.72);
+      backdrop-filter: blur(12px);
+    }
+
+    .site-nav a {
+      padding: 10px 15px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .2s, background .2s;
+    }
+
+    .site-nav a:hover, .site-nav a[aria-current="page"] {
+      color: #10131d;
+      background: var(--lime);
+    }
+
     body::before {
       position: fixed;
       inset: 0;
@@ -120,6 +149,11 @@
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
   <main>
     <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A little something to get started</p>
     <h1>Hello,<span>world!</span></h1>
