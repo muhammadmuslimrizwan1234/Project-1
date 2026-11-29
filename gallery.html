@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="A visual gallery of timeless watches, from minimal everyday designs to bold dive watches.">
+  <title>Watch Gallery — Hello, world!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root { color-scheme:dark; --ink:#f4f2ec; --muted:#a3a6b2; --lime:#d4ff70; --line:rgba(255,255,255,.12); }
+    * { box-sizing:border-box; }
+    body { min-height:100vh; margin:0; color:var(--ink); background:radial-gradient(ellipse at 50% 18%,rgba(100,82,161,.2),transparent 43%),radial-gradient(ellipse at 10% 90%,rgba(69,116,103,.13),transparent 40%),#10131d; font-family:'Manrope',sans-serif; }
+    body::before { position:fixed; inset:0; z-index:-1; background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size:64px 64px; mask-image:linear-gradient(to bottom,black,transparent 88%); content:''; pointer-events:none; }
+    .site-nav { position:fixed; top:24px; right:max(24px,calc((100vw - 1120px)/2)); z-index:5; display:flex; gap:4px; padding:6px; border:1px solid var(--line); border-radius:999px; background:rgba(16,19,29,.82); backdrop-filter:blur(12px); }
+    .site-nav a { padding:9px 13px; border-radius:999px; color:var(--muted); font-size:12px; font-weight:600; text-decoration:none; transition:color .2s,background .2s; }
+    .site-nav a:hover,.site-nav a[aria-current="page"] { color:#10131d; background:var(--lime); }
+    .wrap { width:min(100% - 40px,1120px); margin:0 auto; padding:132px 0 64px; }
+    .eyebrow { display:flex; align-items:center; gap:11px; margin:0 0 22px; color:var(--muted); font:500 11px 'DM Mono',monospace; letter-spacing:.16em; text-transform:uppercase; }
+    .status-dot { width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 16px rgba(212,255,112,.75); }
+    h1 { margin:0; font-size:clamp(54px,9vw,92px); font-weight:700; letter-spacing:-.085em; line-height:.98; }
+    h1 span { color:var(--lime); }
+    .intro { max-width:560px; margin:22px 0 42px; color:var(--muted); font-size:16px; line-height:1.8; }
+    .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+    .watch-card { overflow:hidden; border:1px solid var(--line); border-radius:20px; background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025)); box-shadow:0 20px 60px rgba(0,0,0,.2); transition:transform .25s,border-color .25s; }
+    .watch-card:hover { transform:translateY(-5px); border-color:rgba(212,255,112,.42); }
+    .watch-card img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#252936; }
+    .card-copy { padding:20px 21px 22px; }
+    .category { margin:0 0 8px; color:var(--lime); font:500 10px 'DM Mono',monospace; letter-spacing:.13em; text-transform:uppercase; }
+    h2 { margin:0; font-size:19px; letter-spacing:-.04em; }
+    .card-copy p:last-child { margin:9px 0 0; color:var(--muted); font-size:13px; line-height:1.6; }
+    footer { display:flex; justify-content:space-between; gap:20px; margin-top:42px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font:400 11px 'DM Mono',monospace; letter-spacing:.04em; }
+    footer span:last-child { color:var(--lime); }
+    @media (max-width:820px) { .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:560px) { .site-nav { top:14px; right:14px; left:14px; justify-content:center; } .site-nav a { padding:9px 11px; } .wrap { width:min(100% - 28px,1120px); padding-top:108px; } .gallery { grid-template-columns:1fr; gap:16px; } .intro { margin-bottom:30px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="gallery.html" aria-current="page">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <main class="wrap">
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Time, well considered</p>
+    <h1>The watch<span>gallery.</span></h1>
+    <p class="intro">A few favorite forms from the world of watches: clean lines, thoughtful details, and a little character on every wrist.</p>
+    <section class="gallery" aria-label="Watch collection">
+      <article class="watch-card">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Classic wristwatch with a clean white dial and dark strap" loading="lazy">
+        <div class="card-copy"><p class="category">01 / Everyday</p><h2>Quiet classic</h2><p>Simple proportions and a dial that feels at home anywhere.</p></div>
+      </article>
+      <article class="watch-card">
+        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Close-up of a polished wristwatch with detailed dial" loading="lazy">
+        <div class="card-copy"><p class="category">02 / Heritage</p><h2>Built to last</h2><p>Mechanical character, carefully finished from case to crown.</p></div>
+      </article>
+      <article class="watch-card">
+        <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Elegant wristwatch photographed against a dark background" loading="lazy">
+        <div class="card-copy"><p class="category">03 / Minimal</p><h2>Less, but better</h2><p>A pared-back design that lets every detail breathe.</p></div>
+      </article>
+      <article class="watch-card">
+        <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Modern watch with a distinctive sporty design" loading="lazy">
+        <div class="card-copy"><p class="category">04 / Sport</p><h2>Ready for motion</h2><p>Confident lines and a practical spirit for active days.</p></div>
+      </article>
+      <article class="watch-card">
+        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Luxury wristwatch with a refined metal case" loading="lazy">
+        <div class="card-copy"><p class="category">05 / Dress</p><h2>Evening details</h2><p>Polished metal and a timeless silhouette for special moments.</p></div>
+      </article>
+      <article class="watch-card">
+        <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Detailed view of a wristwatch face and bracelet" loading="lazy">
+        <div class="card-copy"><p class="category">06 / Statement</p><h2>Make it yours</h2><p>A standout piece with presence, personality, and precision.</p></div>
+      </article>
+    </section>
+    <footer><span>WATCHES, THROUGH A DESIGNER'S EYE</span><span>&#10033;</span></footer>
+  </main>
+</body>
+</html>
